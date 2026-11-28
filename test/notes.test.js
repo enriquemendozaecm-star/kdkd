@@ -14,7 +14,7 @@ async function startServer() {
   const store = await new NotesStore(dataFile).init();
   const app = createApp({ store, publicDir });
   const server = await new Promise((resolve) => {
-    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+    const s = app.listen(0, '0.0.0.0', () => resolve(s));
   });
   const { port } = server.address();
   const base = `http://127.0.0.1:${port}`;
