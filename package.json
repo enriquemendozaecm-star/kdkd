@@ -1,0 +1,18 @@
+{
+  "name": "notas-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App basica de notas: crear, editar, eliminar y buscar notas",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}
