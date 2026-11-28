@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mis notas</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9D%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div>
+          <h1>Mis notas</h1>
+          <p class="app__subtitle">Escribe, guarda y organiza tus ideas. Se guardan en el servidor.</p>
+        </div>
+        <span class="badge" id="note-count" aria-live="polite">0 notas</span>
+      </header>
+
+      <section class="card" aria-labelledby="nueva-nota">
+        <h2 id="nueva-nota">Nueva nota</h2>
+        <form id="note-form" class="form" novalidate>
+          <label class="field">
+            <span>Título <span class="hint">(opcional)</span></span>
+            <input id="note-title" name="title" type="text" maxlength="200" placeholder="Idea rápida" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Contenido</span>
+            <textarea id="note-content" name="content" rows="4" maxlength="20000" placeholder="Escribe aquí tu nota…"></textarea>
+          </label>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary" id="save-note">Guardar nota</button>
+            <span class="form__hint" id="char-count">0 caracteres</span>
+          </div>
+        </form>
+        <p class="feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="notes" aria-labelledby="lista-notas">
+        <div class="notes__toolbar">
+          <h2 id="lista-notas">Tus notas</h2>
+          <label class="search">
+            <span class="sr-only">Buscar notas</span>
+            <input id="search" type="search" placeholder="Buscar por título o contenido…" autocomplete="off" />
+          </label>
+        </div>
+        <p class="feedback" id="list-feedback" role="status" aria-live="polite"></p>
+        <ul class="notes__list" id="notes-list"></ul>
+        <p class="empty" id="empty-state" hidden>
+          Todavía no hay notas. Escribe la primera arriba y pulsa «Guardar nota».
+        </p>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
